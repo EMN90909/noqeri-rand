@@ -1,4 +1,4 @@
-import "../src/entropy.noqeri"
+import "../src/rand.noqeri"
 
 function require(ok: bool): void { if !ok { let invalid: *u8 = 0 as *u8 print(invalid[0]) } }
 
@@ -10,4 +10,4 @@ require(first != second)
 require(entropyBounded(&state, 10 as u64) < 10 as u64)
 let bytes: [u8; 16]
 require(entropyFill(&state, slice(&bytes[0 as usize], 16 as usize)))
-print("Entropy package tests: OK")
+print("noqeri-rand package tests: OK")

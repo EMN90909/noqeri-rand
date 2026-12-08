@@ -1,9 +1,9 @@
-# Entropy
+# noqeri-rand
 
 Canonical Noqeri ecosystem package for **Random number generation**.
 
 - Package version: `1.1.0`
-- Entry module: `src/entropy.noqeri`
+- Entry module: `src/rand.noqeri`
 - Target: portable Noqeri source
 - Distribution: deterministic `.ndl` Nodule built with `noqeri pkg pack`
 

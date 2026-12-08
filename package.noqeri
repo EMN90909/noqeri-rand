@@ -1,8 +1,8 @@
 package {
-    name: "noqeri/entropy"
+    name: "noqeri/rand"
     version: "1.1.0"
     edition: "2026"
-    entry: "src/entropy.noqeri"
+    entry: "src/rand.noqeri"
     profile: "library"
     target: "portable"
     license: "Apache-2.0"
