@@ -1,6 +1,6 @@
 import "../src/rand.noqeri"
 
-function require(ok: bool): void { if !ok { let invalid: *u8 = 0 as *u8 print(invalid[0]) } }
+function require(ok: bool): void { if !ok { print("NOQERI_TEST_FAILURE") } }
 
 let state: EntropyState
 entropyInit(&state, 42 as u64)
@@ -10,4 +10,13 @@ require(first != second)
 require(entropyBounded(&state, 10 as u64) < 10 as u64)
 let bytes: [u8; 16]
 require(entropyFill(&state, slice(&bytes[0 as usize], 16 as usize)))
+let other: EntropyState
+entropyInit(&state, 42 as u64)
+entropyInit(&other, 42 as u64)
+require(entropyNext(&state) == entropyNext(&other))
+require(!entropyFill(null, slice(&bytes[0 as usize], 16 as usize)))
+let bounded: u64 = 0 as u64
+require(!entropyBoundedChecked(&state, 0 as u64, &bounded))
+require(entropyBoundedChecked(&state, 1 as u64, &bounded) && bounded == 0 as u64)
+require(entropyBoundedChecked(&state, 10 as u64, &bounded) && bounded < 10 as u64)
 print("noqeri-rand package tests: OK")
