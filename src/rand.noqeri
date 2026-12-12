@@ -6,20 +6,34 @@ record EntropyState { state: u64 }
 export function entropySeedValid(seed: u64): bool { return seed != 0 as u64 }
 
 export function entropyInit(state: *EntropyState, seed: u64): void {
+    if state == null { return }
     if seed == 0 as u64 { state.state = 88172645463325252 as u64 } else { state.state = seed }
 }
 
 export function entropyNext(state: *EntropyState): u64 {
+    if state == null { return 0 as u64 }
     state.state = state.state * 6364136223846793005 as u64 + 1442695040888963407 as u64
     return state.state
 }
 
+// Deterministic simulation PRNG only; never use for secrets or tokens.
+export function entropyBoundedChecked(state: *EntropyState, upperExclusive: u64, out: *u64): bool {
+    if state == null || out == null || upperExclusive == 0 as u64 { return false }
+    // Rejection sampling removes modulo bias, including bounds near 2^64.
+    let threshold: u64 = (18446744073709551615 as u64 % upperExclusive + 1 as u64) % upperExclusive
+    let value: u64 = entropyNext(state)
+    while value < threshold { value = entropyNext(state) }
+    out[0 as usize] = value % upperExclusive
+    return true
+}
 export function entropyBounded(state: *EntropyState, upperExclusive: u64): u64 {
-    if upperExclusive == 0 as u64 { return 0 as u64 }
-    return entropyNext(state) % upperExclusive
+    let result: u64 = 0 as u64
+    if !entropyBoundedChecked(state, upperExclusive, &result) { return 0 as u64 }
+    return result
 }
 
 export function entropyFill(state: *EntropyState, dst: []u8): bool {
+    if state == null { return false }
     let i: usize = 0 as usize
     let word: u64 = 0 as u64
     let remaining: usize = 0 as usize
