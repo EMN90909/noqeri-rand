@@ -1,0 +1,13 @@
+import "../src/provider.noqeri"
+function require(ok: bool): void { if !ok { print("NOQERI_TEST_FAILURE") } }
+let a: [u8; 32]
+let b: [u8; 32]
+require(entropySecureFill(&a[0 as usize], 32 as usize))
+require(entropySecureFill(&b[0 as usize], 32 as usize))
+let same: bool = true
+let i: usize = 0 as usize
+while i < 32 as usize { if a[i] != b[i] { same = false } i = i + 1 as usize }
+require(!same)
+require(entropySecureFill(null, 0 as usize))
+require(!entropySecureFill(null, 1 as usize))
+print("provider tests: OK")
