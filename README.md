@@ -8,3 +8,7 @@ layered above it without changing the core ABI.
 noqeri check src/rand.noqeri
 noqeri test tests
 ```
+
+## Safety contract
+
+`EntropyState` is a deterministic LCG, not an OS entropy source or a CSPRNG. Never use it for secrets, authentication tokens, or cryptographic nonces. `entropyBoundedChecked` uses rejection sampling and reports invalid state, output pointer, or zero bound; the older `entropyBounded` returns zero on invalid input. The caller owns and synchronizes mutable state.
