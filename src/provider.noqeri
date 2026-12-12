@@ -1,0 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+module noqeri.rand.provider
+@abi("C") extern function nq_rand_os_fill(out: *u8, n: usize): isize
+// Cryptographically secure provider-backed randomness. Fails closed.
+export function entropySecureFill(out: *u8, n: usize): bool { return nq_rand_os_fill(out, n) >= 0 as isize }
